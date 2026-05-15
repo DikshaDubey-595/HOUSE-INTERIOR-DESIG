@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Blog</title>
+
+<style>
+
+
+/* ===== BLOG SECTION ===== */
+
+.blog-section{
+    padding:80px 10%;
+  background: linear-gradient(135deg, #000000, #534832);
+    color:white;
+    font-family:Arial;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h2{
+    font-size:42px;
+}
+.header span{
+    color:#e5aa70;
+}
+
+.header p{
+    color:#aaa;
+}
+
+.blog-container{
+    display:grid;
+    grid-template-columns:2fr 1.3fr;
+    gap:30x;
+}
+
+/* FEATURED */
+.featured-blog{
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.featured-blog img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.content{
+    padding:20px;
+}
+
+.tag{
+    background:#ffcc70;
+    color:black;
+    padding:5px 10px;
+    font-size:12px;
+    border-radius:5px;
+}
+
+.preview{
+    color:#ccc;
+    margin:10px 0;
+}
+
+button{
+    background:#ffcc70;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#ffd98a;
+}
+
+/* hidden content */
+.full-text{
+    max-height:0;
+    overflow:hidden;
+    transition:0.5s ease;
+    color:#ddd;
+    margin-top:10px;
+}
+
+.full-text.show{
+    max-height:300px;
+}
+
+/* SIDE BLOGS */
+.side-blogs{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+
+}
+
+.blog-card{
+    display:flex;
+    gap:10px;
+    background:rgba(255,255,255,0.05);
+    padding:10px;
+    border-radius:10px;
+}
+.blog-card:hover{
+    transform:translateY(-5px);
+   box-shadow:0 10px 25px rgba(194, 119, 22, 0.747);
+}
+.blog-card img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.blog-card h4{
+    margin:0;
+}
+
+.blog-card p{
+    font-size:12px;
+    color:#aaa;
+}
+
+@media(max-width:900px){
+    .blog-container{
+        grid-template-columns:1fr;
+    }
+}
+.expand{
+    max-height:0;
+    overflow:hidden;
+    transition:0.5s ease;
+    color:#ddd;
+    margin-top:10px;
+}
+
+.expand.show{
+    max-height:300px;
+}
+
+.learn-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 12px;
+    background:#00c2ff;
+    color:black;
+    text-decoration:none;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.learn-btn:hover{
+    background:#4dd6ff;
+}
+ 
+</style>
+
+</head>
+
+<body>
+ <section class="blog-section"  id="BLOG">
+
+    <div class="header">
+       <h2>Interior <span>Design Blog</span></h2>
+        <p>Ideas & transformation stories for your dream home</p>
+    </div>
+
+    <div class="blog-container">
+
+        <!-- FEATURED BLOG -->
+        <div class="featured-blog">
+
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+
+            <div class="content">
+                
+                <h3>Luxury Modern Home Transformation</h3>
+
+                <p class="preview">
+                    A simple house transformed into a luxury modern living space with smart lighting and premium design.
+                </p>
+
+                <button onclick="toggleBlog('b1')">Read More</button>
+
+                <div class="full-text" id="b1">
+                    <p>
+                        This project focused on combining comfort with luxury. We used warm tones,
+                        modular furniture, hidden lighting, and premium textures to enhance the space.
+                    </p>
+                    <p>
+                        Every corner was designed carefully to maximize space utilization while maintaining elegance.
+                        The final result is a modern, open and stylish home that feels both cozy and premium.
+                    </p>
+                    <a href="{{ url_for('blog1') }}" class="learn-btn">
+    Learn More →
+</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SIDE BLOGS -->
+        <div class="side-blogs">
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6">
+
+                <div>
+                    <h4>Living Room Design Tips</h4>
+                    <p>Simple tricks for elegant interiors</p>
+
+                    <button onclick="toggleBlog('b2')">Read More</button>
+
+                    <div class="full-text" id="b2">
+                        <p>
+                            Use neutral colors, soft lighting and minimal furniture to create a modern living room feel.
+                        </p>
+                        <a href="{{ url_for('blog2') }}" class="learn-btn">
+    Learn More →
+</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858">
+
+                <div>
+                    <h4>Modular Kitchen Ideas</h4>
+                    <p>Smart storage solutions</p>
+
+                    <button onclick="toggleBlog('b3')">Read More</button>
+
+                    <div class="full-text" id="b3">
+                        <p>
+                            L-shape and U-shape kitchens with hidden storage improve functionality and look premium.
+                        </p>
+                        <a href="{{ url_for('blog3') }}" class="learn-btn">
+    Learn More →
+</a>
+                    </div>
+
+                </div>
+                
+            </div>
+ <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae">
+        <div>
+            <h4>Bathroom Design</h4>
+            <p>Modern and clean bathroom ideas.</p>
+            <button onclick="toggleBlog('b5')">Read More</button>
+            <div class="full-text" id="b5">
+                <p>Upgrade your bathroom with modern tiles, smart storage and elegant lighting 
+    for a clean and refreshing space.</p>
+                <a href="{{ url_for('blog4') }}" class="learn-btn">
+    Learn More →
+</a>
+            </div>
+        </div>
+        
+        </div>
+
+    </div>
+
+</section>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

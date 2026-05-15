@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gallery</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#111;
+    font-family:Arial;
+    color:white;
+}
+
+/* ===== TITLE ===== */
+
+.title{
+    text-align:center;
+    padding:90px 20px 30px;
+}
+
+.title h1{
+    font-size:65px;
+    margin:0;
+}
+
+.title span{
+    color:#d9a066;
+}
+
+/* ===== GALLERY ===== */
+
+.gallery{
+    columns:4 250px;
+    column-gap:15px;
+    padding:30px;
+}
+
+/* ===== ITEM ===== */
+
+.item{
+    position:relative;
+    margin-bottom:15px;
+    overflow:hidden;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.item img{
+    width:100%;
+    display:block;
+    transition:0.5s;
+}
+
+.item:hover img{
+    transform:scale(1.1);
+}
+
+/* OVERLAY */
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    opacity:0;
+    transition:0.4s;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.item:hover .overlay{
+    opacity:1;
+}
+
+.overlay h3{
+    color:#fff;
+    font-size:20px;
+    border:1px solid #d9a066;
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet */
+@media (max-width: 992px){
+    .title h1{
+        font-size:50px;
+    }
+
+    .gallery{
+        columns:3 200px;
+        padding:20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px){
+    .title h1{
+        font-size:40px;
+    }
+
+    .gallery{
+        columns:2 150px;
+        padding:15px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px){
+    .title h1{
+        font-size:32px;
+    }
+
+    .gallery{
+        columns:1 100%;
+        padding:10px;
+    }
+}
+/* ===== BROCHURE ITEM (PREMIUM) ===== */
+
+.brochure-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+/* Image */
+.brochure-item img {
+    width: 100%;
+    height: 350px;      /* 👈 FIX HEIGHT */
+    object-fit: cover;        /* 👈 IMAGE PROPER CROP */
+    object-position: center;  /* 👈 CENTER ALIGN */
+    filter: brightness(0.7);
+    transition: 0.6s;
+}
+
+/* Golden border glow */
+.brochure-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 2px;
+    background: linear-gradient(135deg, #d9a066, transparent, #d9a066);
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+/* BROCHURE TAG */
+.brochure-item::after {
+    content: "BROCHURE";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(135deg,#d9a066,#f2c38b);
+    color: black;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Overlay (center content) */
+.brochure-item .overlay {
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.8),
+        rgba(0,0,0,0.2)
+    );
+    backdrop-filter: blur(4px);
+
+    
+}
+
+/* Overlay text */
+.brochure-item .overlay h3 {
+    font-size: 18px;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#d9a066,#f2c38b);
+    color: black;
+    font-weight: 600;
+}
+
+/* Extra small text */
+.brochure-item .overlay p {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* Hover effects */
+.brochure-item:hover img {
+    transform: scale(1.12);
+    filter: brightness(0.8);
+}
+
+.brochure-item:hover::before {
+    opacity: 1;
+}
+
+.brochure-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(217,160,102,0.4);
+}
+</style>
+</head>
+
+<body>
+
+    
+<div class="item brochure-item" onclick="window.location.href='/brochure'">
+    
+
+       <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6">
+
+    <div class="overlay">
+        <h3>⬇ Download Brochure</h3>
+        <p>Premium Designs & Pricing</p>
+    </div>
+</div>
+
+<div class="title">
+    <h1>Design <span>Gallery</span></h1>
+</div>
+
+<div class="gallery">
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+        <div class="overlay"><h3>Modern Villa</h3></div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156">
+        <div class="overlay"><h3>Luxury Interior</h3></div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858">
+        <div class="overlay"><h3>Modular Kitchen</h3></div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+        <div class="overlay"><h3>Modern Home</h3></div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36">
+        <div class="overlay"><h3>Living Space</h3></div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6">
+        <div class="overlay"><h3>Architecture</h3></div>
+    </div>
+
+</div>
+
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
